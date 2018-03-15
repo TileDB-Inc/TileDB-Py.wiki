@@ -1,4 +1,4 @@
-To use a miniconda install of libtileb, you need to update the CPATH and LIBRARY_PATHS to link correctly:
+To use a miniconda install of libtileb, you need to update the CPATH and LIBRARY_PATHS to link correctly when building from source or using a pip install of TileDB-Py.
 
 Example Steps:
 ```
