@@ -10,12 +10,25 @@ macOS.
 - Debugging on macOS
   -  It is reasonably practical to single-step debug small sections of the Cython-generated C++ code. Some familiarity with the CPython object model is very helpful here.
   - The Cython option `Cython.Compiler.Options.``emit_code_comments` controls whether Cython emits a copy of the source code into the output C++ file; this is on by default and should be enabled for debugging. Each line of C++ code will be preceded by a commented-out version of the source Cython code.
+  - Each context block in the generated C++ will have the corresponding line number in the original Cython code. So, start from a Cython line number, find that block, and set a breakpoint at the line below the context comment in the generated `libtiledb.cpp`.
   - In order to see all of the python code corresponding to C++ code while single-stepping, it is recommended to increase the lldb code-listing verbosity:
     
     ```      
     (lldb) settings set stop-line-count-before 8
     ```
+  - Start the python interpreter under lldb and run a command which will invoke the targeted section of Cython/C++ code.
+    - or run a script (potentially w/ args). Assuming LINENO in `libtiledb.cpp` as per above:
+    ```
+    $ lldb -- python -i MYSCRIPT.py
+    (lldb) b libtiledb.cpp:LINENO
+    >>> import tiledb
+    >>> [run command to trigger breakpoint, then step, view values, etc.]
   
+  - Ideally, the Cython code will have primitive types which can be printed with the usual lldb `p(rint)` command. However, to print the contents of a `PyObject*` inside the debugger, see the following discussion; these commands may be called in the debugger:
+
+    - https://stackoverflow.com/questions/5356773/python-get-string-representation-of-pyobject
+
+
 
 
 Misc debugging
