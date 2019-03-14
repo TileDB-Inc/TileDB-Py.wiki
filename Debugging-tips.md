@@ -32,6 +32,14 @@ macOS.
 
 
 Misc debugging
+- Given a memory address, ADDR, `ctypes` may be used to read value(s) from that address:
+    ```
+    >>> import ctypes
+    >>> p = ctypes.cast(ADDR, ctypes.POINTER(ctypes.c_uint64))
+    >>> p[0], p[1]
+        ^ equivalent to *p *(p+1) etc.
+    ```
+
 - Defining the following function will allow most tests to be copy-pasted into the REPL from `test_libtiledb.py`, and run directly:
     
     ```
