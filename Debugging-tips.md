@@ -1,11 +1,15 @@
-
-
 Cython debugging for TileDB-Py
 - Debugging on Linux
   - Cython provides a cython-aware gdb frontend, cygdb:
     - https://cython.readthedocs.io/en/latest/src/userguide/debugging.html
   - However, gdb/cygdb are only practically useful on Linux, because gdb does not work well on newer versions of 
 macOS.
+
+- Debugging on macOS with gdb:
+  - Install gdb from Homebrew
+  - Follow signing instructions to give sufficient access to gdb: 
+    - https://sourceware.org/gdb/wiki/PermissionsDarwin
+  - [TBD: so far unsuccessful. unclear as of 2019/3, [(link 1)](https://stackoverflow.com/questions/40110435/unknown-ending-signal-when-using-debugger-gdb) [(link 2)](https://github.com/Homebrew/homebrew-core/issues/31424), whether any gdb version supports macOS 10.14]
 
 - Debugging on macOS
   -  It is reasonably practical to single-step debug small sections of the Cython-generated C++ code. Some familiarity with the CPython object model is very helpful here.
