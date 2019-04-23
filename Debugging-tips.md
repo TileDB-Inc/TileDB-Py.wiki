@@ -27,12 +27,17 @@ macOS.
     (lldb) b libtiledb.cpp:LINENO
     >>> import tiledb
     >>> [run command to trigger breakpoint, then step, view values, etc.]
-  
-  - Ideally, the Cython code will have primitive types which can be printed with the usual lldb `p(rint)` command. However, to print the contents of a `PyObject*` inside the debugger, see the following discussion; these commands may be called in the debugger:
+    ```
 
-    - https://stackoverflow.com/questions/5356773/python-get-string-representation-of-pyobject
+    - To print Cython `PyObject*` variables in the debugger, install the following LLDB script: https://github.com/malor/cpython-lldb
 
+    - Then, within a `libtiledb.cpp` frame:
+      
+      - individual `PyObject*` variables should pretty-print with `p`, for example: `p __pyx_v_uri`
+      - the LLDB command `frame variable` will show known variables in the frame
 
+> ~~- Ideally, the Cython code will have primitive types which can be printed with the usual lldb `p(rint)` command. However, to print the contents of a `PyObject*` inside the debugger, see the following discussion; these commands may be called in the debugger:~~
+> ~~- https://stackoverflow.com/questions/5356773/python-get-string-representation-of-pyobject~~
 
 
 Misc debugging
