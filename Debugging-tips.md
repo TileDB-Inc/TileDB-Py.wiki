@@ -5,12 +5,6 @@ Cython debugging for TileDB-Py
   - However, gdb/cygdb are only practically useful on Linux, because gdb does not work well on newer versions of 
 macOS.
 
-- Debugging on macOS with gdb:
-  - Install gdb from Homebrew
-  - Follow signing instructions to give sufficient access to gdb: 
-    - https://sourceware.org/gdb/wiki/PermissionsDarwin
-  - [TBD: so far unsuccessful. unclear as of 2019/3, [(link 1)](https://stackoverflow.com/questions/40110435/unknown-ending-signal-when-using-debugger-gdb) [(link 2)](https://github.com/Homebrew/homebrew-core/issues/31424), whether any gdb version supports macOS 10.14]
-
 - Debugging on macOS
   -  It is reasonably practical to single-step debug small sections of the Cython-generated C++ code. Some familiarity with the CPython object model is very helpful here.
   - The Cython option `Cython.Compiler.Options.``emit_code_comments` controls whether Cython emits a copy of the source code into the output C++ file; this is on by default and should be enabled for debugging. Each line of C++ code will be preceded by a commented-out version of the source Cython code.
@@ -56,3 +50,9 @@ Misc debugging
     >>> self = lambda: None; self.path = lambda x: os.path.join("/tmp", x)
     >>> [paste non-indented test block, and run]
     ```
+
+- Debugging on macOS with gdb (note: does not currently work):
+  - Install gdb from Homebrew
+  - Follow signing instructions to give sufficient access to gdb: 
+    - https://sourceware.org/gdb/wiki/PermissionsDarwin
+  - [TBD: so far unsuccessful. unclear as of 2019/3, [(link 1)](https://stackoverflow.com/questions/40110435/unknown-ending-signal-when-using-debugger-gdb) [(link 2)](https://github.com/Homebrew/homebrew-core/issues/31424), whether any gdb version supports macOS 10.14]
