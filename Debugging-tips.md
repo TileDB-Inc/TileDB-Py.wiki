@@ -1,4 +1,4 @@
-Cython debugging for TileDB-Py
+# Cython debugging for TileDB-Py
 - Debugging on Linux
   - Cython provides a cython-aware gdb frontend, cygdb:
     - https://cython.readthedocs.io/en/latest/src/userguide/debugging.html
@@ -56,3 +56,11 @@ Misc debugging
   - Follow signing instructions to give sufficient access to gdb: 
     - https://sourceware.org/gdb/wiki/PermissionsDarwin
   - [TBD: so far unsuccessful. unclear as of 2019/3, [(link 1)](https://stackoverflow.com/questions/40110435/unknown-ending-signal-when-using-debugger-gdb) [(link 2)](https://github.com/Homebrew/homebrew-core/issues/31424), whether any gdb version supports macOS 10.14]
+
+# Modular compilation
+
+TileDB-Py's `setup.py` supports a command line argument `--modular` which enables a modular build. By default, code in separate .pyx files is sourced into the main `libtiledb.pyx` file using the Cython `include` command. When `setup.py` is run with `--modular`, the Cython compile-time constant `TILEDBPY_MODULAR` is set to `True`, and all files listed in `MODULAR_SOURCES` within `setup.py` are built as separate Cython modules (initially the only modular file is `np2buf.pyx`). When `TILEDBPY_MODULAR` is set, `import` is used to make the necessary function definitions available in libtiledb.pyx. The goal of this mechanism is to reduce the compilation time by limiting the size of the pyx file. For more details and usage example, see the following commits:
+
+- Modularization: https://github.com/TileDB-Inc/TileDB-Py/commit/11dcba6d1dc49f72c604fc49ab225f85983f9c78
+- Usage: https://github.com/TileDB-Inc/TileDB-Py/commit/a898f7e7f58760a923cfc694e409f0fda46a9a61
+
