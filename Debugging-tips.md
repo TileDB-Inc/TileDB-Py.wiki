@@ -64,3 +64,36 @@ TileDB-Py's `setup.py` supports a command line argument `--modular` which enable
 - Modularization: https://github.com/TileDB-Inc/TileDB-Py/commit/11dcba6d1dc49f72c604fc49ab225f85983f9c78
 - Usage: https://github.com/TileDB-Inc/TileDB-Py/commit/a898f7e7f58760a923cfc694e409f0fda46a9a61
 
+# Analyzing reference count problems
+
+Given a function (in pure python) which creates a DenseArray:
+
+```
+def foo():
+  arr = tiledb.DenseArray(...)
+  import pdb; pdb.set_trace()
+```
+
+Entering pdb at this point, we can print out the array:
+```
+(Pdb) p arr
+<tiledb.libtiledb.DenseArray object at 0x000000123456789>
+```
+
+Copy the address!
+
+Now, set a breakpoint (or repeat `pdb.set_trace()`) in a location where we expect the refcount of
+`arr` to be zero -- for example, some location after the function return. At that point we can check the refcount and referrers as follows:
+
+```
+(Pdb) import ctypes, sys
+(Pdb) o = ctypes.cast(0x000000123456789, ctypes.py_object)
+(Pdb) o
+py_object(<tiledb.libtiledb.DenseArray object at 0x000000123456789>)
+(Pdb) sys.getrefcount(o.value)
+?
+(Pdb) gc.get_referrers(o.value)
+[...]
+```
+
+(note that `ctypes.cast(<addr>, ctypes.py_object)` does not increase the refcount of the target object -- which can be verified by assigning a second variable to the identical `ctypes.cast` call.
