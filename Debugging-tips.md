@@ -1,11 +1,11 @@
 # Cython debugging for TileDB-Py
-- Debugging on Linux
+## Debugging on Linux
   - Cython provides a cython-aware gdb frontend, cygdb:
     - https://cython.readthedocs.io/en/latest/src/userguide/debugging.html
   - However, gdb/cygdb are only practically useful on Linux, because gdb does not work well on newer versions of 
 macOS.
 
-- Debugging on macOS
+## Debugging on macOS
   -  It is reasonably practical to single-step debug small sections of the Cython-generated C++ code. Some familiarity with the CPython object model is very helpful here.
   - The Cython option `Cython.Compiler.Options.``emit_code_comments` controls whether Cython emits a copy of the source code into the output C++ file; this is on by default and should be enabled for debugging. Each line of C++ code will be preceded by a commented-out version of the source Cython code.
   - Each context block in the generated C++ will have the corresponding line number in the original Cython code. So, start from a Cython line number, find that block, and set a breakpoint at the line below the context comment in the generated `libtiledb.cpp`.
@@ -34,7 +34,7 @@ macOS.
 > ~~- https://stackoverflow.com/questions/5356773/python-get-string-representation-of-pyobject~~
 
 
-Misc debugging
+## Misc debugging
 - Given a memory address, ADDR, `ctypes` may be used to read value(s) from that address:
     ```
     >>> import ctypes
@@ -51,7 +51,7 @@ Misc debugging
     >>> [paste non-indented test block, and run]
     ```
 
-- Debugging on macOS with gdb (note: does not currently work):
+## Debugging on macOS with gdb (note: does not currently work):
   - Install gdb from Homebrew
   - Follow signing instructions to give sufficient access to gdb: 
     - https://sourceware.org/gdb/wiki/PermissionsDarwin
