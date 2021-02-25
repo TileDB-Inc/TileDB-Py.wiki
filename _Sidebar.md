@@ -1,4 +1,7 @@
-- [[Release Process]]
+[[Release Process]]
+
 ---
-- [[Build Instructions]]
-- [[Debugging Tips]]
+
+[[Build Instructions]]
+
+[[Debugging Tips]]
