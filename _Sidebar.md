@@ -1,7 +1,7 @@
-[[Release Process]]
+# [[Release Process]]
 
 ---
 
-[[Build Instructions]]
+# [[Build Instructions]]
 
-[[Debugging Tips]]
+# [[Debugging Tips]]
