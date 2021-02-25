@@ -1,12 +1,12 @@
 # Building
 
-A PyPI package is available which can be installed with Pip. This package will download and install the native TileDB library inside the site package if TileDB is not already installed on your system.
-```
-$ pip install tiledb
-```
+*Note: PyPI and conda packages are available which can be installed without building from source. See [install instructions](https://docs.tiledb.com/main/solutions/tiledb-embedded/installation/quick-install).*
+
+When building from source, this package will download and install the native TileDB library unless the `--tiledb` argument is provided or TileDB Embedded is installed in global system path.
+
 Note: if the Numpy and Cython dependencies are not installed, pip will try to build them from source. This can take a long time and make the install appear to "hang." Pass the -v flag to pip to monitor the build process.
 
-If you wish to use a custom version of the TileDB library and the install location is not in the compiler search path, create a requirements.txt file that specifies the tiledb install path manually.
+If you wish to use a custom version of the TileDB library and the install location is not in the compiler search path, use the `--tiledb` argument to `setup.py` or create a requirements.txt file that specifies the tiledb install path manually.
 ```
 $ cat > tiledb_requirements.txt <<EOF
   tiledb==<version> --install-option="--tiledb=<path/to/tiledb/install>"
@@ -14,28 +14,22 @@ $ cat > tiledb_requirements.txt <<EOF
 $ pip install -r tiledb_requirements.txt
 ```
 Do not forget to put the built .so / .dylib / .dll on the dynamic linker path, otherwise TileDB-Py will fail to load the shared library upon import.
-Conda Package
-
-A pre-built Conda package is available that will install TileDB as well.
-```
-$ conda install -c conda-forge tiledb-py
-```
-Note: Currently the pre-built TileDB conda package does not include the HDFS storage backend.
 
 ## Installing From Source
 
 TileDB-Py Build Dependencies:
-* Numpy
+* NumPy
+* pybind11
 * Cython
 * C++11 compiler
-* CMake
+* CMake >= 3.3
 
 TileDB-Py Runtime Dependencies:
 * Numpy
 
 ### Linux / OSX
 
-Simply execute the following commands:
+Execute the following commands:
 ```
 $ git clone https://github.com/TileDB-Inc/TileDB-Py.git
 $ cd TileDB-Py
@@ -79,19 +73,7 @@ $ conda env create -f environment.yml
 ```
 This will create a tiledbpy conda environment with all the development library dependencies.
 
-The easiest way to test / develop TileDB-Py across Python versions (2.7, 3.5, and 3.6), is using tox. TileDB includes a tox.ini file, simply run tox in the toplevel source directory to run the test suite against multiple installed Python versions:
-```
-$ tox
-```
-You can specify a particular Python version using the -e flag:
-```
-$ tox -e py27
-```
-If TileDB is not installed in a global system location, you must specify the install path to tox:
-```
-$ env TILEDB_PATH=/path/to/tiledb LD_LIBRARY_PATH=/path/to/tiledb/libdir:${LD_LIBRARY_PATH} tox
-```
-You can also run the unittests from the source folder without having the package installed. First build the package in place from the source directory:
+You can run the unittests from the source folder without having the package installed. First build the package in place from the source directory:
 ```
 $ python setup.py build_ext --inplace
 ```
