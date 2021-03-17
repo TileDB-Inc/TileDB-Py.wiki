@@ -19,6 +19,8 @@ The TileDB-Py release process consists of the following high-level steps:
 
   In case of problems, start with the [conda-forge documentation](https://conda-forge.org/docs/) and in particular the [_Maintaining Packages_](https://conda-forge.org/docs/maintainer/updating_pkgs.html#) section which describes the package lifecycle and update steps. The [conda-smithy](https://github.com/conda-forge/conda-smithy) tool is used to "rerender" feedstocks, to bring the repository-local CI scripts and configurations up-to-date with the conda-forge settings and templates (for example, re-rendering updates the repository relative to the [global pins](https://conda-forge.org/docs/maintainer/pinning_deps.html))
 
+Note: the tiledb-py-feedstock depends on [tiledb-feedstock](https://github.com/conda-forge/tiledb-feedstock) which builds TileDB Embedded (`libtiledb`), so that feedstock must be updated first for releases that bump the libtiledb version target (especially important for major releases).
+
 ## Release checklist
 
 1) Update the following variables in `misc/azure-release.yml` (see [example](https://github.com/TileDB-Inc/TileDB-Py/commit/b74f15bbf9ab60b926ca07e464b78ad625bf0d77))
