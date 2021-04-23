@@ -5,6 +5,10 @@
   - However, gdb/cygdb are only practically useful on Linux, because gdb does not work well on newer versions of 
 macOS.
 
+- checking the version of libtiledb in the running python process:
+  - `import os; os.getpid()` to get the pid from python
+  - in shell, `pmap <pid> | grep libtiledb`
+
 ## Debugging on macOS
   -  It is reasonably practical to single-step debug small sections of the Cython-generated C++ code. Some familiarity with the CPython object model is very helpful here.
   - The Cython option `Cython.Compiler.Options.``emit_code_comments` controls whether Cython emits a copy of the source code into the output C++ file; this is on by default and should be enabled for debugging. Each line of C++ code will be preceded by a commented-out version of the source Cython code.
@@ -33,6 +37,9 @@ macOS.
 > ~~- Ideally, the Cython code will have primitive types which can be printed with the usual lldb `p(rint)` command. However, to print the contents of a `PyObject*` inside the debugger, see the following discussion; these commands may be called in the debugger:~~
 > ~~- https://stackoverflow.com/questions/5356773/python-get-string-representation-of-pyobject~~
 
+- checking the version of libtiledb in the running python process:
+  - `import os; os.getpid()`
+  - in shell: `vmmap -p <pid> | grep libtiledb`
 
 ## Misc debugging
 - Given a memory address, ADDR, `ctypes` may be used to read value(s) from that address:
