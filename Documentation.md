@@ -7,5 +7,6 @@ The most important configuration settings are set in `.readthedocs.yml`, includi
 To build locally, use the following script which will create a virtualenv with requirements and then generate HTML:
 
 ```
-doc/local-build.sh --tiledb=</path/to/libTileDB/dist
+cd doc
+./local-build.sh --tiledb=</path/to/libTileDB/dist
 ```
