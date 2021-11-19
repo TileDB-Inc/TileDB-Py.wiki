@@ -104,3 +104,13 @@ py_object(<tiledb.libtiledb.DenseArray object at 0x000000123456789>)
 ```
 
 (note that `ctypes.cast(<addr>, ctypes.py_object)` does not increase the refcount of the target object -- which can be verified by assigning a second variable to the identical `ctypes.cast` call.
+
+# Running against libtiledb with address sanitizer
+
+TileDB-Py can be run with libtiledb compiled aginst address sanitizer, by using the `--enable-sanitizer=address` TileDB bootstrap option, and then preloading the ASAN library before running TileDB-Py:
+
+```
+export LD_PRELOAD=/usr/lib64/libasan.so.4.0.0
+```
+
+(path above is for CentOS 7 / AL2; paths will vary based on Linux distribution)
