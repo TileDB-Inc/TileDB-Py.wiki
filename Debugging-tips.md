@@ -114,3 +114,12 @@ export LD_PRELOAD=/usr/lib64/libasan.so.4.0.0
 ```
 
 (path above is for CentOS 7 / AL2; paths will vary based on Linux distribution)
+
+# Building with address sanitizer
+
+TileDB-Py may be built with address sanitizer support using the following exports before running `setup.py`:
+
+```
+export LFLAGS="-fsanitize=address"
+export CXXFLAGS="-fsanitize=address -g -fno-omit-frame-pointer"
+```
