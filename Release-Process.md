@@ -35,6 +35,8 @@ Note: the tiledb-py-feedstock depends on [tiledb-feedstock](https://github.com/c
     TILEDB_VERSION = "2.3.0"
     ```
 
+1c) Add Embedded Release note in `HISTORY.md`
+
 2) Push the desired release branch to `origin` as `release-XYZ` (assuming you are tagging from `dev`):
     ```
     git push origin dev:release-0.X.Y
