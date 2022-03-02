@@ -98,6 +98,8 @@ Configuration:
 
 - Paste the above file to `~/.pypirc` (skip this step if you just want to enter the username/password each time you call `twine upload`)
 
+5. Update [TileDB Py to TileDB Embedded Version Chart](https://github.com/TileDB-Inc/TileDB-Py/wiki/TileDB-Py-to-TileDB-Embedded-Version-Chart)
+
 ## Manual PyPI packaging steps
 
 Note that the package creation steps are now done automatically by `azure-release.yml` build target, but these instructions are kept for fallback reference.
