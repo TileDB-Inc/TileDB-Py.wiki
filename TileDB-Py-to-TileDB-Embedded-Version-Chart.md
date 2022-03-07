@@ -10,3 +10,4 @@ The following table lists the correspondence between TileDB-Py versions and Tile
 | 0.11.*    | 2.5.*           |
 | 0.12.*    | 2.6.*           |
 | 0.13.0    | 2.7.0           |
+| 0.13.1    | 2.7.1           |
