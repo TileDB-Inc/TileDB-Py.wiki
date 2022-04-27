@@ -68,7 +68,7 @@ Note: the tiledb-py-feedstock depends on [tiledb-feedstock](https://github.com/c
 5) Upload the packages. See the [PyPI Source Packaging]() section below for username/password:
   - `pip install twine` (if necessary)
   - `cd /PATH/TO/drop`
-  - `twine upload tiledb-*`
+  - `twine upload [-r pypi] tiledb-*`
 
 ## PyPI configuration
 
