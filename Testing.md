@@ -1,4 +1,4 @@
-# Test process
+# Local testing
 
 Tests are run locally with [pytest](https://docs.pytest.org/).
 
@@ -18,4 +18,19 @@ pytest
 or, with `pytest-xdist` installed, run `N` test processes:
 ```
 pytest -nN
+```
+
+# CI for a TileDB branch
+
+- TileDB-Py runs [nightly builds](https://github.com/TileDB-Inc/TileDB-Py/blob/dev/.github/workflows/daily-test-build.yml) against the TileDB `dev` branch.
+
+- `dev` or other branches may be tested on demand by creating a branch and specifying the target git SHA in `setup.py`:
+```
+git checkout -b xyz/test-<target short>
+
+# edit setup.py and change TILEDB_VERSION to the FULL <target git SHA>
+# must include the FULL git SHA here
+
+git commit -m "TMP testing tiledb <target git sha>"
+git push origin xyz/test-<target git SHA>
 ```
