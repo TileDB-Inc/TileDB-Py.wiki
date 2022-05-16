@@ -34,3 +34,7 @@ git checkout -b xyz/test-<target short>
 git commit -m "TMP testing tiledb <target git sha>"
 git push origin xyz/test-<target git SHA>
 ```
+
+  - Branch build status will be available from the orange/green/red status circle when viewing the HEAD commit or:
+    - Github Actions builds: https://github.com/TileDB-Inc/TileDB-Py/actions
+    - Azure pipelines builds: https://dev.azure.com/TileDB-Inc/CI/_build?definitionId=1
