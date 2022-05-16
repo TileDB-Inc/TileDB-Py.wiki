@@ -7,12 +7,14 @@ When building from source, this package will download and install the native Til
 Note: if the Numpy and Cython dependencies are not installed, pip will try to build them from source. This can take a long time and make the install appear to "hang." Pass the -v flag to pip to monitor the build process.
 
 If you wish to use a custom version of the TileDB library and the install location is not in the compiler search path, use the `--tiledb` argument to `setup.py` or create a requirements.txt file that specifies the tiledb install path manually.
+
 ```
 $ cat > tiledb_requirements.txt <<EOF
   tiledb==<version> --install-option="--tiledb=<path/to/tiledb/install>"
   EOF
 $ pip install -r tiledb_requirements.txt
 ```
+
 Do not forget to put the built .so / .dylib / .dll on the dynamic linker path, otherwise TileDB-Py will fail to load the shared library upon import.
 
 ## Installing From Source
@@ -30,12 +32,13 @@ TileDB-Py Runtime Dependencies:
 ### Linux / OSX
 
 Execute the following commands:
-```
-$ git clone https://github.com/TileDB-Inc/TileDB-Py.git
-$ cd TileDB-Py
-$ pip install -r requirements_dev.txt
-$ python setup.py build_ext --inplace
-$ python setup.py install
+
+```sh
+git clone https://github.com/TileDB-Inc/TileDB-Py.git
+cd TileDB-Py
+pip install -r requirements_dev.txt
+python setup.py build_ext --inplace
+python setup.py install
 ```
 If you wish to use a custom version of the TileDB library and it is installed in a non-standard location, pass the path to setup.py with the `--tiledb=` flag. If you want to pass extra compiler/linker flags during the C++ extension compilation step use `--cxxflags=` or `--lflags=`.
 ```
@@ -52,16 +55,17 @@ For macOS the linker environment variable is `DYLD_LIBRARY_PATH`.
 If you are building the extension on Windows, first install a Python distribution such as Miniconda. You can then either build TileDB from source, or download the pre-built binaries.
 
 Once you've installed Miniconda and TileDB, open the Miniconda command prompt and execute:
-```
-> cd TileDB-Py
-> conda install conda-build
-> conda install virtualenv
-> virtualenv venv
-> venv\Scripts\activate
-> pip install -r requirements_dev.txt
-> python setup.py build_ext --inplace --tiledb=C:\path\to\TileDB\
-> set PATH=%PATH%;C:\path\to\TileDB\bin
-> python -m unittest -v
+
+```bash
+cd TileDB-Py
+conda install conda-build
+conda install virtualenv
+virtualenv venv
+venv\Scripts\activate
+pip install -r requirements_dev.txt
+python setup.py build_ext --inplace --tiledb=C:\path\to\TileDB\
+set PATH=%PATH%;C:\path\to\TileDB\bin
+python -m unittest -v
 ```
 Note that if you built TileDB from source, then replace `C:\path\to\TileDB with C:\path\to\TileDB\dist`.
 
