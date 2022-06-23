@@ -37,6 +37,8 @@ Note: the tiledb-py-feedstock depends on [tiledb-feedstock](https://github.com/c
 
 1c) Add Embedded Release note in `HISTORY.md`
 
+1d) Update [TileDB Py to TileDB Embedded Version Chart](https://github.com/TileDB-Inc/TileDB-Py/wiki/TileDB-Py-to-TileDB-Embedded-Version-Chart)
+
 2) Push the desired release branch to `origin` as `release-XYZ` (assuming you are tagging from `dev`):
     ```
     git push origin dev:release-0.X.Y
@@ -97,8 +99,6 @@ Configuration:
 ```
 
 - Paste the above file to `~/.pypirc` (skip this step if you just want to enter the username/password each time you call `twine upload`)
-
-5. Update [TileDB Py to TileDB Embedded Version Chart](https://github.com/TileDB-Inc/TileDB-Py/wiki/TileDB-Py-to-TileDB-Embedded-Version-Chart)
 
 ## Manual PyPI packaging steps
 
