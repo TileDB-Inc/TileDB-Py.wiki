@@ -40,6 +40,27 @@ pip install -r requirements_dev.txt
 python setup.py build_ext --inplace
 python setup.py install
 ```
+
+If using conda/mamba:
+```sh
+# make sure you are in the base venv first
+(base) user@hostname:~$ conda activate base
+
+# create a new venv called new-tiledb-env (or name of your choice) with Python 3.10 (or version of your choice)
+(base) user@hostname:~$ conda create -n new-tiledb-env python=3.10
+
+# activate your new venv
+(base) user@hostname:~$ conda activate new-tiledb-env
+
+# move into the the base directory of TileDB-Py
+(new-tiledb-env) user@hostname:~$ cd TileDB-Py/
+
+# install the necessary dependencies for development
+(new-tiledb-env) user@hostname:~/TileDB-Py$ pip install -r misc/requirements_ci.txt
+
+# install TileDB-Py
+(new-tiledb-env) user@hostname:~/TileDB-Py$ python setup.py develop
+```
 If you wish to use a custom version of the TileDB library and it is installed in a non-standard location, pass the path to setup.py with the `--tiledb=` flag. If you want to pass extra compiler/linker flags during the C++ extension compilation step use `--cxxflags=` or `--lflags=`.
 ```
 $ python setup.py build_ext --inplace --tiledb=/home/tiledb/dist
