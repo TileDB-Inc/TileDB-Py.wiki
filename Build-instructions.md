@@ -40,27 +40,6 @@ pip install -r requirements_dev.txt
 python setup.py build_ext --inplace
 python setup.py install
 ```
-
-If using conda/mamba for development:
-```sh
-# make sure you are in the base venv first
-(base) user@hostname:~$ conda activate base
-
-# create a new venv called new-tiledb-env (or name of your choice) with Python 3.10 (or version of your choice)
-(base) user@hostname:~$ conda create -n new-tiledb-env python=3.10
-
-# activate your new venv
-(base) user@hostname:~$ conda activate new-tiledb-env
-
-# move into the the base directory of TileDB-Py
-(new-tiledb-env) user@hostname:~$ cd TileDB-Py/
-
-# install the necessary dependencies for development
-(new-tiledb-env) user@hostname:~/TileDB-Py$ pip install -r misc/requirements_ci.txt
-
-# install TileDB-Py
-(new-tiledb-env) user@hostname:~/TileDB-Py$ python setup.py develop
-```
 If you wish to use a custom version of the TileDB library and it is installed in a non-standard location, pass the path to setup.py with the `--tiledb=` flag. If you want to pass extra compiler/linker flags during the C++ extension compilation step use `--cxxflags=` or `--lflags=`.
 ```
 $ python setup.py build_ext --inplace --tiledb=/home/tiledb/dist
@@ -92,19 +71,34 @@ Note that if you built TileDB from source, then replace `C:\path\to\TileDB with 
 
 ## Developing and testing TileDB-Py
 
-TileDB-Py includes a handy Conda environment definition file for setting up a test environment:
+The development environment may be set up with conda as follows:
+```sh
+# make sure you are in the base env first
+(base) user@hostname:~$ conda activate base
+
+# create a new env called new-tiledb-env (or name of your choice) with Python 3.10 (or version of your choice)
+(base) user@hostname:~$ conda create -n new-tiledb-env python=3.10
+
+# activate your new env
+(base) user@hostname:~$ conda activate new-tiledb-env
+
+# move into the the base directory of TileDB-Py
+(new-tiledb-env) user@hostname:~$ cd TileDB-Py/
+
+# install the necessary dependencies for development
+(new-tiledb-env) user@hostname:~/TileDB-Py$ pip install -r misc/requirements_ci.txt
+
+# install TileDB-Py
+(new-tiledb-env) user@hostname:~/TileDB-Py$ python setup.py develop
 ```
-$ conda env create -f environment.yml
-```
-This will create a tiledbpy conda environment with all the development library dependencies.
 
 You can run the unittests from the source folder without having the package installed. First build the package in place from the source directory:
 ```
 $ python setup.py build_ext --inplace
 ```
-Tests can now be run using Python's unittest framework:
+Tests are run using Pytest:
 ```
-$ python -m unittest -v
+$ python -m pytest
 ```
 Doctests can be run using the doctest module:
 ```
