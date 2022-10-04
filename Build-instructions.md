@@ -41,7 +41,7 @@ python setup.py build_ext --inplace
 python setup.py install
 ```
 
-If using conda/mamba:
+If using conda/mamba for development:
 ```sh
 # make sure you are in the base venv first
 (base) user@hostname:~$ conda activate base
