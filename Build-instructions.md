@@ -22,7 +22,7 @@ Do not forget to put the built .so / .dylib / .dll on the dynamic linker path, o
 TileDB-Py Build Dependencies:
 * NumPy
 * pybind11
-* Cython
+* Cython < 3
 * C++11 compiler
 * CMake >= 3.3
 
@@ -37,8 +37,7 @@ Execute the following commands:
 git clone https://github.com/TileDB-Inc/TileDB-Py.git
 cd TileDB-Py
 pip install -r requirements_dev.txt
-python setup.py build_ext --inplace
-python setup.py install
+pip install --use-pep517 --config-setting="--build-option=--tiledb=<path/to/tiledb/install>"
 ```
 If you wish to use a custom version of the TileDB library and it is installed in a non-standard location, pass the path to setup.py with the `--tiledb=` flag. If you want to pass extra compiler/linker flags during the C++ extension compilation step use `--cxxflags=` or `--lflags=`.
 ```
