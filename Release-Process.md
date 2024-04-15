@@ -72,6 +72,8 @@ Note: the tiledb-py-feedstock depends on [tiledb-feedstock](https://github.com/c
   - `cd /PATH/TO/drop`
   - `twine upload [-r pypi] tiledb-*`
 
+6) Update target branch for [daily test builds](https://github.com/TileDB-Inc/TileDB-Py/blob/dev/.github/workflows/daily-tests.yml)
+
 ## PyPI configuration
 
 - Username: <ask an admin>
