@@ -1,3 +1,8 @@
+# Building with debug symbols
+
+- `python setup.py develop --debug` or
+- `pip install --use-pep517 --config-setting="--build-option=--debug"`
+
 # Cython debugging for TileDB-Py
 ## Debugging on Linux
   - Cython provides a cython-aware gdb frontend, cygdb:
