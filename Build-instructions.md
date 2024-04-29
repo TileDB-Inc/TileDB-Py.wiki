@@ -70,6 +70,8 @@ Note that if you built TileDB from source, then replace `C:\path\to\TileDB with 
 
 ## Developing and testing TileDB-Py
 
+(see also https://github.com/TileDB-Inc/TileDB-Py/wiki/Debugging-tips)
+
 The development environment may be set up with conda as follows:
 ```sh
 # make sure you are in the base env first
