@@ -1,5 +1,11 @@
 The following table lists the correspondence between TileDB-Py versions and TileDB Embedded releases:
 
+| TileDB-Py 0.31.* | TileDB Embedded |
+|------------------|-----------------|
+| 0.31.0           | 2.25.0          |
+| 0.31.1           | 2.25.0          |
+
+
 | TileDB-Py 0.30.* | TileDB Embedded |
 |------------------|-----------------|
 | 0.30.0           | 2.24.0          |
